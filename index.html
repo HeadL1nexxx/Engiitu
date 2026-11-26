@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in Online Shopping — IITU Project Companion</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+        }
+        .tab-active {
+            background-color: #0f172a;
+            color: #ffffff;
+        }
+        /* Custom subtle scrollbar for horizontal nav on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Top University Header Banner -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+                <p class="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-blue-600">
+                    International Information Technology University (IITU)
+                </p>
+                <p class="text-xs text-slate-500 font-medium">
+                    LAN6001A Foreign Language / General English Elementary
+                </p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
+                    QR Digital Companion
+                </span>
+            </div>
+        </div>
+
+        <!-- Sticky Quick Navigation -->
+        <nav class="bg-slate-50/90 backdrop-blur border-t border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs sm:text-sm font-medium">
+                <a href="#lifehacks" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-900 hover:text-white transition whitespace-nowrap">
+                    4 AI Lifehacks
+                </a>
+                <a href="#qa-script" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-900 hover:text-white transition whitespace-nowrap">
+                    Q&A (12 Sentences)
+                </a>
+                <a href="#vocabulary" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-900 hover:text-white transition whitespace-nowrap">
+                    Vocabulary (10)
+                </a>
+                <a href="#grammar" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-900 hover:text-white transition whitespace-nowrap">
+                    Grammar (5)
+                </a>
+                <a href="#quiz" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition whitespace-nowrap shadow-sm">
+                    Mini Quiz
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10 sm:space-y-14">
+
+        <!-- Hero Section -->
+        <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-blue-100/60 via-teal-100/40 to-transparent rounded-bl-full pointer-events-none"></div>
+            <div class="relative z-10 max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-4">
+                    <span>Poster Project:</span>
+                    <span class="text-blue-600 font-bold">“My Favourite AI Lifehacks”</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-3">
+                    AI in Online Shopping
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
+                    Welcome to our interactive project portfolio! Scan, explore, and learn how Artificial Intelligence helps students save time, find the best discounts, and shop smarter every day.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                    <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl">
+                        <span class="font-semibold text-slate-500">Team:</span>
+                        <input id="teamInput" type="text" value="IITU Student Team" aria-label="Edit team name"
+                            class="bg-transparent font-bold text-slate-900 border-b border-dashed border-slate-400 focus:border-blue-600 focus:outline-none w-40 sm:w-48"
+                            title="Click to edit your names before presenting">
+                    </div>
+                    <span class="text-slate-400 hidden sm:inline">•</span>
+                    <span class="text-slate-500">Duration: 4–6 min presentation</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: 4 AI Lifehacks (Matching the Poster Colors & Content) -->
+        <section id="lifehacks" class="scroll-mt-28 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">4 Favourite AI Shopping Lifehacks</h2>
+                    <p class="text-sm text-slate-500 mt-1">Tap any card to see a practical student lifehack and real AI tools.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Card 1: Smart Recommendations (Blue) -->
+                <div onclick="toggleLifehack('tip1')" class="cursor-pointer bg-white rounded-2xl border-2 border-blue-600/20 hover:border-blue-600 overflow-hidden card-hover flex flex-col">
+                    <div class="bg-blue-600 px-5 py-3.5 flex items-center justify-between text-white">
+                        <div class="flex items-center gap-2.5">
+                            <!-- Inline SVG Icon -->
+                            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                            </svg>
+                            <h3 class="font-bold tracking-wide uppercase text-sm sm:text-base">1. Smart Recommendations</h3>
+                        </div>
+                        <span class="text-xs bg-blue-700 px-2 py-0.5 rounded-md font-medium">Tap for Tip</span>
+                    </div>
+                    <div class="p-5 bg-blue-50/40 flex-1 flex flex-col justify-between">
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            AI algorithms analyze your browsing and purchase history to suggest products you might like.
+                        </p>
+                        <div id="tip1" class="hidden mt-4 pt-3 border-t border-blue-200 text-xs sm:text-sm text-blue-950 bg-blue-100/70 p-3 rounded-xl">
+                            <p class="font-bold mb-1">💡 Student Lifehack:</p>
+                            <p>Use <strong>Google Lens</strong> or marketplace visual search: take a photo of a jacket or gadget you like, and AI immediately finds similar items within a student budget!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Price Comparison (Green) -->
+                <div onclick="toggleLifehack('tip2')" class="cursor-pointer bg-white rounded-2xl border-2 border-emerald-600/20 hover:border-emerald-600 overflow-hidden card-hover flex flex-col">
+                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                        <div class="flex items-center gap-2.5">
+                            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                            </svg>
+                            <h3 class="font-bold tracking-wide uppercase text-sm sm:text-base">2. Price Comparison</h3>
+                        </div>
+                        <span class="text-xs bg-emerald-700 px-2 py-0.5 rounded-md font-medium">Tap for Tip</span>
+                    </div>
+                    <div class="p-5 bg-emerald-50/40 flex-1 flex flex-col justify-between">
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            AI tools automatically compare prices across various websites to find the best deals and discounts.
+                        </p>
+                        <div id="tip2" class="hidden mt-4 pt-3 border-t border-emerald-200 text-xs sm:text-sm text-emerald-950 bg-emerald-100/70 p-3 rounded-xl">
+                            <p class="font-bold mb-1">💡 Student Lifehack:</p>
+                            <p>Install AI browser extensions like <strong>Honey</strong> or <strong>Keepa</strong>. They track price history so you never buy an item right before a fake "sale"!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Virtual Try-On (Teal) -->
+                <div onclick="toggleLifehack('tip3')" class="cursor-pointer bg-white rounded-2xl border-2 border-teal-600/20 hover:border-teal-600 overflow-hidden card-hover flex flex-col">
+                    <div class="bg-teal-600 px-5 py-3.5 flex items-center justify-between text-white">
+                        <div class="flex items-center gap-2.5">
+                            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            <h3 class="font-bold tracking-wide uppercase text-sm sm:text-base">3. Virtual Try-On</h3>
+                        </div>
+                        <span class="text-xs bg-teal-700 px-2 py-0.5 rounded-md font-medium">Tap for Tip</span>
+                    </div>
+                    <div class="p-5 bg-teal-50/40 flex-1 flex flex-col justify-between">
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Try on clothes, glasses, or accessories virtually using AR and AI to see how they look before buying.
+                        </p>
+                        <div id="tip3" class="hidden mt-4 pt-3 border-t border-teal-200 text-xs sm:text-sm text-teal-950 bg-teal-100/70 p-3 rounded-xl">
+                            <p class="font-bold mb-1">💡 Student Lifehack:</p>
+                            <p>Use AR camera features in sneaker and eyewear apps (like Nike Fit or Wannaby) to avoid buying the wrong size and wasting money on returns.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Smart Shopping Cart (Orange) -->
+                <div onclick="toggleLifehack('tip4')" class="cursor-pointer bg-white rounded-2xl border-2 border-orange-500/20 hover:border-orange-500 overflow-hidden card-hover flex flex-col">
+                    <div class="bg-orange-500 px-5 py-3.5 flex items-center justify-between text-white">
+                        <div class="flex items-center gap-2.5">
+                            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            <h3 class="font-bold tracking-wide uppercase text-sm sm:text-base">4. Smart Shopping Cart</h3>
+                        </div>
+                        <span class="text-xs bg-orange-600 px-2 py-0.5 rounded-md font-medium">Tap for Tip</span>
+                    </div>
+                    <div class="p-5 bg-orange-50/40 flex-1 flex flex-col justify-between">
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            AI optimizes the checkout process and manages cart contents efficiently for a seamless experience.
+                        </p>
+                        <div id="tip4" class="hidden mt-4 pt-3 border-t border-orange-200 text-xs sm:text-sm text-orange-950 bg-orange-100/70 p-3 rounded-xl">
+                            <p class="font-bold mb-1">💡 Student Lifehack:</p>
+                            <p>Ask <strong>ChatGPT</strong> or <strong>Gemini</strong> to summarize 500+ customer reviews in 5 seconds before clicking "Checkout" so you spot fake reviews instantly!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Step 1 & Step 3 Guiding Questions & Answers (10-15 Sentences Requirement) -->
+        <section id="qa-script" class="scroll-mt-28 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Step 1 & Step 3 Requirement</span>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Project Q&A & Presentation Summary</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">12 clear sentences answering all guiding questions from the syllabus.</p>
+                </div>
+                <button onclick="copyPresentationText()" id="copyBtn"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition self-start sm:self-auto">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span>Copy Speech Script</span>
+                </button>
+            </div>
+
+            <div id="presentationContent" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wide text-blue-700">1. Daily Routine & Why This Topic?</h3>
+                    <p>
+                        <strong>(1)</strong> In my daily routine as an IITU student, I study hard and often order books, clothes, and tech accessories online.
+                        <strong>(2)</strong> We chose "AI in Online Shopping" because modern students want to save both time and money.
+                        <strong>(3)</strong> Artificial Intelligence helps students in everyday life by automating boring tasks and giving smart advice.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wide text-emerald-700">2. How AI Improves Shopping</h3>
+                    <p>
+                        <strong>(4)</strong> AI improves online shopping with smart algorithms that recommend useful products based on our interests.
+                        <strong>(5)</strong> Moreover, AI price comparison tools scan many websites and find the biggest discounts in seconds.
+                        <strong>(6)</strong> Virtual try-on features also allow us to check how glasses or clothes look before paying.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wide text-teal-700">3. Advantages of AI Technologies</h3>
+                    <p>
+                        <strong>(7)</strong> The main advantages of AI technologies are speed, high accuracy, and 24/7 personal assistance.
+                        <strong>(8)</strong> Today, online shopping is much faster and easier than traditional shopping in crowded malls.
+                        <strong>(9)</strong> There is also an automatic checkout system that makes paying safe and seamless.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wide text-orange-600">4. AI Tools We Used for This Project</h3>
+                    <p>
+                        <strong>(10)</strong> For our studies and this poster, we use useful AI applications like Google Gemini, ChatGPT, and Grammarly.
+                        <strong>(11)</strong> We generated the poster illustrations with AI and designed the layout using Canva AI.
+                        <strong>(12)</strong> Finally, we created a QR code that links to this interactive webpage with extra project materials!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Vocabulary Box (10 New Words) -->
+        <section id="vocabulary" class="scroll-mt-28 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Step 2 & Step 3 Requirement</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Vocabulary Box (10 Topic Words)</h2>
+                    <p class="text-sm text-slate-500 mt-1">Essential English vocabulary from our poster with definitions and examples.</p>
+                </div>
+                <button onclick="toggleTranslations()" id="transToggleBtn"
+                    class="px-4 py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-xs sm:text-sm font-semibold hover:bg-amber-200 transition self-start sm:self-auto">
+                    Show Russian Translations
+                </button>
+            </div>
+
+            <div id="vocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+                <!-- Populated dynamically by JS for clean code & interactivity -->
+            </div>
+        </section>
+
+        <!-- Section 4: Grammar Corner (5 Grammar Structures) -->
+        <section id="grammar" class="scroll-mt-28 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Step 2 & Step 3 Requirement</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Grammar Corner (5 Structures)</h2>
+                <p class="text-sm text-slate-500 mt-1">The 5 grammar structures demonstrated on our poster and in our speech.</p>
+            </div>
+
+            <div class="space-y-3">
+                <!-- Grammar 1 -->
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-100 text-blue-800 mb-1">1. Present Simple</span>
+                        <p class="text-slate-900 font-medium text-sm sm:text-base">
+                            "AI algorithms <span class="underline decoration-blue-500 decoration-2 font-bold">analyze</span> your browsing history and <span class="underline decoration-blue-500 decoration-2 font-bold">suggest</span> products."
+                        </p>
+                    </div>
+                    <span class="text-xs text-slate-500 shrink-0">Regular facts & routines</span>
+                </div>
+
+                <!-- Grammar 2 -->
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 mb-1">2. Comparative Adjectives</span>
+                        <p class="text-slate-900 font-medium text-sm sm:text-base">
+                            "Online shopping with AI is <span class="underline decoration-emerald-500 decoration-2 font-bold">easier and cheaper than</span> traditional shopping."
+                        </p>
+                    </div>
+                    <span class="text-xs text-slate-500 shrink-0">Comparing two things</span>
+                </div>
+
+                <!-- Grammar 3 -->
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-orange-100 text-orange-800 mb-1">3. There is / There are</span>
+                        <p class="text-slate-900 font-medium text-sm sm:text-base">
+                            "<span class="underline decoration-orange-500 decoration-2 font-bold">There is</span> an automatic checkout option. <span class="underline decoration-orange-500 decoration-2 font-bold">There are</span> many free AI extensions."
+                        </p>
+                    </div>
+                    <span class="text-xs text-slate-500 shrink-0">Singular vs. Plural existence</span>
+                </div>
+
+                <!-- Grammar 4 -->
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-800 mb-1">4. Gerund (Verb + -ing)</span>
+                        <p class="text-slate-900 font-medium text-sm sm:text-base">
+                            "Virtual try-on helps you avoid <span class="underline decoration-teal-500 decoration-2 font-bold">buying</span> wrong sizes. Students enjoy <span class="underline decoration-teal-500 decoration-2 font-bold">finding</span> discounts."
+                        </p>
+                    </div>
+                    <span class="text-xs text-slate-500 shrink-0">Used after <em>avoid, enjoy</em></span>
+                </div>
+
+                <!-- Grammar 5 -->
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-purple-100 text-purple-800 mb-1">5. Articles (a, an, the, zero article)</span>
+                        <p class="text-slate-900 font-medium text-sm sm:text-base">
+                            "<span class="underline decoration-purple-500 decoration-2 font-bold">An</span> AI assistant finds <span class="underline decoration-purple-500 decoration-2 font-bold">the</span> best price for <span class="underline decoration-purple-500 decoration-2 font-bold">a</span> new laptop."
+                        </p>
+                    </div>
+                    <span class="text-xs text-slate-500 shrink-0">Indefinite vs. Definite</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Interactive Mini-Quiz for Classmates -->
+        <section id="quiz" class="scroll-mt-28 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Interactive Bonus</span>
+                    <h2 class="text-2xl font-extrabold mt-0.5">Quick AI Shopping Quiz</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Test what you learned from our poster! (4 quick questions)</p>
+                </div>
+                <div id="quizScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm font-bold text-emerald-400 self-start sm:self-auto">
+                    Score: 0 / 4
+                </div>
+            </div>
+
+            <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Quiz questions injected via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+            <div class="text-center sm:text-left">
+                <p class="font-bold text-slate-800">IITU — LAN6001A General English Elementary</p>
+                <p class="mt-0.5">AI Tools Used: Google Gemini, Canva AI, Grammarly & QR Code Generator.</p>
+            </div>
+            <div class="text-center sm:text-right">
+                <p>Poster Category: <span class="font-semibold text-slate-700">AI in Online Shopping</span></p>
+                <p class="mt-0.5">Made for End-of-Term Poster Presentation</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Replaces alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toastMsg">Copied to clipboard!</span>
+    </div>
+
+    <script>
+        // 1. Vocabulary Data (10 exact words from the poster)
+        const vocabularyData = [
+            {
+                num: 1,
+                word: "Algorithms",
+                pos: "noun (plural)",
+                ru: "Алгоритмы",
+                def: "Step-by-step computer rules used to solve problems or make suggestions.",
+                example: "Smart algorithms analyze what products you like."
+            },
+            {
+                num: 2,
+                word: "Browsing",
+                pos: "noun / verb (-ing)",
+                ru: "Просмотр (сайтов/товаров)",
+                def: "Looking casually through websites or online stores.",
+                example: "AI checks your browsing history to find cool items."
+            },
+            {
+                num: 3,
+                word: "Recommend",
+                pos: "verb",
+                ru: "Рекомендовать",
+                def: "To suggest something as good or useful for someone.",
+                example: "Online shops recommend books that match my interests."
+            },
+            {
+                num: 4,
+                word: "Comparison",
+                pos: "noun",
+                ru: "Сравнение",
+                def: "Looking at two or more things to see how they are different or cheaper.",
+                example: "Price comparison tools save students a lot of money."
+            },
+            {
+                num: 5,
+                word: "Discount",
+                pos: "noun",
+                ru: "Скидка",
+                def: "A reduction in the usual price of something.",
+                example: "I found a 30% discount on sneakers using an AI app."
+            },
+            {
+                num: 6,
+                word: "Virtual",
+                pos: "adjective",
+                ru: "Виртуальный",
+                def: "Created by computer technology and appearing to exist on a screen.",
+                example: "Virtual try-on lets me test glasses using my phone camera."
+            },
+            {
+                num: 7,
+                word: "Checkout",
+                pos: "noun",
+                ru: "Оформление заказа / оплата",
+                def: "The final step in an online store where you pay for your items.",
+                example: "AI makes the checkout process fast and safe."
+            },
+            {
+                num: 8,
+                word: "Optimize",
+                pos: "verb",
+                ru: "Оптимизировать / улучшать",
+                def: "To make a system or process as effective and fast as possible.",
+                example: "Smart tools optimize your shopping cart automatically."
+            },
+            {
+                num: 9,
+                word: "Seamless",
+                pos: "adjective",
+                ru: "Бесшовный / плавный, без проблем",
+                def: "Smooth and continuous, without any problems or delays.",
+                example: "Apple Pay and AI create a seamless shopping experience."
+            },
+            {
+                num: 10,
+                word: "Features",
+                pos: "noun (plural)",
+                ru: "Функции / особенности",
+                def: "Important or useful parts of an app, website, or product.",
+                example: "Modern shopping apps have many helpful AI features."
+            }
+        ];
+
+        let showRussian = false;
+
+        function renderVocabulary() {
+            const grid = document.getElementById('vocabGrid');
+            grid.innerHTML = vocabularyData.map(item => `
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">${item.num}</span>
+                                <h3 class="text-lg font-extrabold text-slate-900">${item.word}</h3>
+                            </div>
+                            <span class="text-xs font-medium text-slate-400 italic">${item.pos}</span>
+                        </div>
+                        ${showRussian ? `<p class="text-xs font-bold text-amber-700 bg-amber-50 inline-block px-2 py-0.5 rounded mb-2">RU: ${item.ru}</p>` : ''}
+                        <p class="text-sm text-slate-600 mb-3">${item.def}</p>
+                    </div>
+                    <div class="pt-2.5 border-t border-slate-100 text-xs sm:text-sm text-slate-700 bg-slate-50 px-3 py-2 rounded-xl">
+                        <span class="font-semibold text-blue-600">Example:</span> "${item.example}"
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleTranslations() {
+            showRussian = !showRussian;
+            const btn = document.getElementById('transToggleBtn');
+            btn.textContent = showRussian ? 'Hide Russian Translations' : 'Show Russian Translations';
+            renderVocabulary();
+        }
+
+        // 2. Toggle Lifehack Cards
+        function toggleLifehack(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        // 3. Copy Presentation Script using execCommand fallback
+        function copyPresentationText() {
+            const container = document.getElementById('presentationContent');
+            const textToCopy = container.innerText;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.left = '-9999px';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('12-sentence speech script copied!');
+            } catch (err) {
+                showToast('Could not copy text automatically.');
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // 4. Interactive Mini-Quiz
+        const quizQuestions = [
+            {
+                q: "1. Which AI lifehack lets you see how glasses or clothes look before buying?",
+                options: ["Price Comparison", "Virtual Try-On", "Smart Checkout"],
+                correct: 1
+            },
+            {
+                q: "2. What do AI algorithms analyze to make smart recommendations?",
+                options: ["Your browsing & purchase history", "Your university grades", "The weather forecast"],
+                correct: 0
+            },
+            {
+                q: "3. Which grammar structure is used here: 'Online shopping is easier than traditional shopping'?",
+                options: ["Present Continuous", "There is / There are", "Comparative Adjectives"],
+                correct: 2
+            },
+            {
+                q: "4. What does the word 'Seamless' mean in our Vocabulary Box?",
+                options: ["Very expensive", "Smooth, without problems or delays", "Slow and difficult"],
+                correct: 1
+            }
+        ];
+
+        let answeredState = {};
+        let score = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = quizQuestions.map((item, qIdx) => `
+                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                    <p class="font-semibold text-sm sm:text-base text-white mb-3">${item.q}</p>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => {
+                            let btnClass = "w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition border ";
+                            if (answeredState[qIdx] === undefined) {
+                                btnClass += "bg-slate-900/80 border-slate-700 text-slate-200 hover:border-blue-500 hover:bg-slate-800";
+                            } else if (oIdx === item.correct) {
+                                btnClass += "bg-emerald-600/20 border-emerald-500 text-emerald-300 font-bold";
+                            } else if (answeredState[qIdx] === oIdx) {
+                                btnClass += "bg-rose-600/20 border-rose-500 text-rose-300";
+                            } else {
+                                btnClass += "bg-slate-900/40 border-slate-800 text-slate-500";
+                            }
+                            return `<button onclick="answerQuiz(${qIdx}, ${oIdx})" class="${btnClass}">${opt}</button>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qIdx, oIdx) {
+            if (answeredState[qIdx] !== undefined) return;
+            answeredState[qIdx] = oIdx;
+            if (oIdx === quizQuestions[qIdx].correct) {
+                score++;
+                showToast('Correct! +1 point');
+            } else {
+                showToast('Nice try! Check the green highlight.');
+            }
+            document.getElementById('quizScoreBadge').textContent = `Score: ${score} / ${quizQuestions.length}`;
+            renderQuiz();
+        }
+
+        // Initialize on load
+        window.onload = function () {
+            renderVocabulary();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
